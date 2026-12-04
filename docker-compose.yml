@@ -1,0 +1,20 @@
+services:
+  vesper-sextant:
+    build: .
+    container_name: vesper-sextant
+    ports:
+      - "8000:8000"
+    environment:
+      - VESPER_DB_PATH=/app/data/vesper_sextant.db
+      - SCAN_INTERVAL_HOURS=6
+      - ENABLE_LIVE_SCAN=true
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN:-}
+      - TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID:-}
+      - N8N_WEBHOOK_URL=${N8N_WEBHOOK_URL:-}
+      - EMAIL_DIGEST_TO=${EMAIL_DIGEST_TO:-}
+    volumes:
+      - vesper_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  vesper_data:
